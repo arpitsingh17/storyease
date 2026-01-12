@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Learns About Money</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: #FAF7F2;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background: #fff;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.page {
+  display: none;
+  padding: 20px;
+  text-align: center;
+  animation: fade 0.4s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+.image-box {
+  width: 100%;
+  height: 55vh;
+  background: #EFE7DD;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#999;
+  font-size:14px;
+}
+
+.text {
+  font-size: 22px;
+  color: #333;
+  padding: 0 10px 20px;
+}
+
+button {
+  background: #FFD966;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 6px;
+  font-size: 18px;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="image-box">Illustration Page 1</div>
+  <div class="text">
+    Meet Sam.<br>
+    A child who loves to ask, “Why?”
+  </div>
+  <button onclick="go('p2')">Next →</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="image-box">Illustration Page 2</div>
+  <div class="text">
+    Sam loves toy cars.<br>
+    And fruit at snack time.
+  </div>
+  <button onclick="go('p3')">Next →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="image-box">Illustration Page 3</div>
+  <div class="text">
+    Every day is fun.<br>
+    But today feels different.
+  </div>
+  <button onclick="go('p4')">Next →</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="image-box">Illustration Page 4</div>
+  <div class="text">
+    Sam sees a wallet on the table.<br>
+    Sam opens it.<br><br>
+    “What’s inside?”
+  </div>
+  <button onclick="go('p5')">Next →</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div class="image-box">Illustration Page 5</div>
+  <div class="text">
+    A parent takes out a note.<br><br>
+    “This is money.”<br><br>
+    “What is money?”
+  </div>
+  <button onclick="go('p6')">Next →</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+  <div class="image-box">Illustration Page 6</div>
+  <div class="text">
+    “We use money to get the things we need.<br>
+    For you, money is a Magic Ticket.<br>
+    A Magic Ticket helps you choose what happens next.”<br><br>
+    Sam smiles.
+  </div>
+  <button onclick="go('p7')">Next →</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+  <div class="image-box">Illustration Page 7</div>
+  <div class="text">
+    Sam holds the Magic Ticket.<br><br>
+    “Let’s go shopping.”
+  </div>
+  <button onclick="go('p8')">Next →</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page" id="p8">
+  <div class="image-box">Illustration Page 8</div>
+  <div class="text">
+    In the shop:<br><br>
+    🍌 Banana<br>
+    🚗 Toy Car<br>
+    🐷 Piggy Bank
+  </div>
+  <button onclick="go('p9')">Next →</button>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page" id="p9">
+  <div class="image-box">Illustration Page 9</div>
+  <div class="text">
+    “Can I get the banana?”<br>
+    “Can I get the toy car?”<br>
+    “Can I get the piggy bank too?”
+  </div>
+  <button onclick="go('p10')">Next →</button>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page" id="p10">
+  <div class="image-box">Illustration Page 10</div>
+  <div class="text">
+    “You have one Magic Ticket today.<br>
+    What would you like to choose?”
+  </div>
+  <button onclick="go('p11')">Next →</button>
+</div>
+
+<!-- PAGE 11 -->
+<div class="page" id="p11">
+  <div class="image-box">Illustration Page 11</div>
+  <div class="text">
+    Sam thinks…<br><br>
+    🍌 🚗 🐷
+  </div>
+  <button onclick="go('choice')">Next →</button>
+</div>
+
+<!-- CHOICE PAGE -->
+<div class="page" id="choice">
+  <div class="image-box">Illustration Choice Page</div>
+  <div class="text">
+    What should Sam choose?
+  </div>
+  <button onclick="go('banana')">🍌 Banana Now</button>
+  <button onclick="go('toy')">🚗 Toy Car Later</button>
+  <button onclick="go('share')">❤️ Kindness</button>
+</div>
+
+<!-- BANANA PATH -->
+<div class="page" id="banana">
+  <div class="image-box">Banana Path</div>
+  <div class="text">
+    Sam eats the banana.<br>
+    Yum!<br><br>
+    The toy car must wait.
+  </div>
+  <button onclick="go('choice')">Try another choice</button>
+</div>
+
+<!-- TOY PATH -->
+<div class="page" id="toy">
+  <div class="image-box">Toy Car Path</div>
+  <div class="text">
+    Sam saves Magic Tickets.<br><br>
+    Later… Sam gets the toy car! 🚗
+  </div>
+  <button onclick="go('choice')">Try another choice</button>
+</div>
+
+<!-- SHARE PATH -->
+<div class="page" id="share">
+  <div class="image-box">Sharing Path</div>
+  <div class="text">
+    Sam shares the Magic Ticket.<br>
+    Someone smiles and says “Thank you.” ❤️
+  </div>
+  <button onclick="go('choice')">Try another choice</button>
+</div>
+
+</div>
+
+<script>
+function go(pageId){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
+
